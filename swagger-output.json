@@ -8,8 +8,7 @@
   "host": "cse-341-project1-u4an.onrender.com",
   "basePath": "/",
   "schemes": [
-    "https",
-    "http"
+    "https"
   ],
   "paths": {
     "/": {

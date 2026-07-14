@@ -6,7 +6,7 @@ const doc = {
     description: 'CRUD API for managing contacts',
   },
   host: 'cse-341-project1-u4an.onrender.com',
-  schemes: ['https', 'http'],
+  schemes: ['https'],
 };
 
 const outputFile = './swagger-output.json';
