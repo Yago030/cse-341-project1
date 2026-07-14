@@ -1,8 +1,70 @@
 ### Home
 GET http://localhost:3000/
 
+
 ### Get all contacts
 GET http://localhost:3000/contacts
 
-### Get one contact by id
+
+### Get one contact by id (existing seed contact - do NOT use this id for PUT/DELETE tests)
 GET http://localhost:3000/contacts/6a4d95f3816f21f6bdae7788
+
+
+### Create a new contact
+POST http://localhost:3000/contacts
+Content-Type: application/json
+
+{
+  "firstName": "Santiago",
+  "lastName": "Bergerat",
+  "email": "santiago@example.com",
+  "favoriteColor": "Blue",
+  "birthday": "1998-05-12"
+}
+
+
+### Create a new contact - missing fields (should return 400)
+POST http://localhost:3000/contacts
+Content-Type: application/json
+
+{
+  "firstName": "Missing",
+  "lastName": "Fields"
+}
+
+
+### Update a contact by id
+# Replace REPLACE_WITH_CONTACT_ID with the id returned by the POST above (never a seed id).
+PUT http://localhost:3000/contacts/REPLACE_WITH_CONTACT_ID
+Content-Type: application/json
+
+{
+  "firstName": "Santiago",
+  "lastName": "Bergerat",
+  "email": "santiago.updated@example.com",
+  "favoriteColor": "Green",
+  "birthday": "1998-05-12"
+}
+
+
+### Update a contact - non-existent id (should return 404)
+# A well-formed ObjectId that does not exist in the collection.
+PUT http://localhost:3000/contacts/000000000000000000000000
+Content-Type: application/json
+
+{
+  "firstName": "Ghost",
+  "lastName": "Contact",
+  "email": "ghost@example.com",
+  "favoriteColor": "Black",
+  "birthday": "2000-01-01"
+}
+
+
+### Delete a contact by id
+# Replace REPLACE_WITH_CONTACT_ID with the id returned by the POST above (never a seed id).
+DELETE http://localhost:3000/contacts/REPLACE_WITH_CONTACT_ID
+
+
+### Delete a contact - non-existent id (should return 404)
+DELETE http://localhost:3000/contacts/000000000000000000000000

@@ -1,4 +1,6 @@
 const express = require('express');
+const swaggerUi = require('swagger-ui-express');
+const swaggerDocument = require('./swagger-output.json');
 const database = require('./data/database');
 
 const app = express();
@@ -7,6 +9,10 @@ const port = process.env.PORT || 3000;
 
 // Middlewares
 app.use(express.json());
+
+
+// Swagger docs
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 
 //debugging middleware
